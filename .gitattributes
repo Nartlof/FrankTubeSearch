@@ -1,0 +1,6 @@
+* -text
+*.py text eol=lf
+*.md text eol=lf
+*.gif binary
+*.gz binary
+*.dbf -text

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Tube data search - Brazilian mirror (JavaScript)</title>
+<meta name="robots" content="noindex,nofollow">
+<style>body {
+    background-color: #E0E0FC;
+    color: black;
+    font-family: Arial;
+}
+
+a:link {
+    color: blue;
+}
+
+a:visited {
+    color: purple;
+}
+
+a:hover {
+    color: lightblue;
+}
+
+a:active {
+    color: red;
+}
+
+table.Holder {
+    border-collapse: collapse;
+    padding: 0px 0px 0px 0px;
+    margin: 0px 0px 0px 0px;
+    border: 0px;
+    width: 100%;
+    margin: auto;
+}
+
+    table.Holder tr {
+        border-collapse: collapse;
+        padding: 0px 0px 0px 0px;
+        margin: 0px 0px 0px 0px;
+        border: 0px;
+    }
+
+    table.Holder td {
+        border-collapse: collapse;
+        padding: 0px 0px 0px 0px;
+        margin: 0px 0px 0px 0px;
+        border: 0px;
+    }
+
+.Left {
+    text-align: left;
+    width: 150px;
+    height: 36px;
+}
+
+.Center {
+    text-align: center;
+}
+
+.Right {
+    text-align: right;
+    width: 150px;
+    height: 36px;
+}
+
+table.DataTable {
+    border-width: 1px;
+    border-spacing: 0px;
+    border-style: outset;
+    border-color: gray;
+    border-collapse: separate;
+    background-color: transparent;
+    margin: auto;
+    width: 100%;
+}
+
+    table.DataTable th {
+        border-width: 1px;
+        padding: 3px;
+        border-style: inset;
+        border-color: gray;
+        background-color:  #C8C8E1;
+        text-align:left;
+    }
+
+    table.DataTable td {
+        border-width: 1px;
+        padding: 3px;
+        border-style: inset;
+        border-color: gray;
+        background-color: transparent;
+    }
+</style></head>
+<body>
+<table class="Holder">
+            <tr>
+                <td class="Left">
+                    <a href="http://www.philipse.info/" target="_top" title="Home">
+                        <img src="/attrib/home.gif" border="0" alt="Home" /></a>
+                </td>
+                <td class="Center" rowspan="2" style="font-size: xx-large; font-weight: bold;">electron Tube Data sheets
+                </td>
+                <td class="Right">
+                    <a href="/more.html" target="_top">
+                        <img src="/attrib/more.gif" border="0" /></a>
+                </td>
+            </tr>
+            <tr>
+                <td class="Left">
+                    <a href="http://www.tubedata.info" target="_top" title="Frank's Electron tube Pages main server">
+                        <img src="/attrib/fptd.gif" border="0" alt="Frank's Electron tube Pages" /></a>
+                </td>
+                <td class="Right">
+
+                    <a href="http://bms.isjtr.ro/search.html" title="Go to Romania mirror search">
+                        <img src="/attrib/search_ro.gif" border="0" alt="Romenia Search" /></a>
+                </td>
+            </tr>
+            <tr>
+                <td class="Left">
+                    <a href="/index.html" title="Go to tubes index">
+                        <img src="/attrib/etds.gif" border="0" alt="Frank's electron Tube Data sheets" /></a>
+                </td>
+                <td class="Center" style="font-size: medium; font-weight: bold;">Search Engine
+                    <br />
+                    Powered by <a href="http://www.altanatubes.com.br/webstore/">Altana Tubes</a>
+                </td>
+                <td class="Right">
+                    <a href="/vademecum0.html" target="_top"><img src="/attrib/vademecum.gif" border="0" /></a>
+                </td>
+            </tr>
+        </table>
+        <br />
+        <form id="SearchForm">
+
+            <table class="DataTable">
+                <tr>
+                    <td style="text-align: center; height: 30px">type in the code of the tube</td>
+                </tr>
+                <tr>
+                    <th style="height: 30px; text-align: center;">
+                        <input name="TubeCodeTextBox" type="text" id="TubeCodeTextBox" autocomplete="off" autofocus>
+                        <input type="submit" value="Search" id="TubeSearchButton"><br>
+                        <div><span id="ResultsLabel" role="status">Loading data sheets…</span></div>
+                    </th>
+                </tr>
+            </table>
+            <noscript>JavaScript is required for search. <a href="/index.html">Browse the tube index</a></noscript>
+            <div id="results" hidden><table class="Holder"><tr><td><table class="DataTable">
+            <thead><tr class="Header">
+                                                <th style="width: 30%; height: 30px;">
+                                                    <strong><big><a href="/type.html">Electron tube
+                                                                Type</a></big></strong>
+                                                </th>
+                                                <th style="width: 20%">
+                                                    <strong><big><a href="/brand.html">Brand</a></big></strong>
+                                                </th>
+                                                <th style="width: 10%">
+                                                    <strong><big><a href="/system.html">System</a></big></strong>
+                                                </th>
+                                                <th>
+                                                    <strong><big><a href="/sheet.html">Data sheet</a></big></strong>
+                                                </th>
+                                            </tr>
+                                            </thead>
+            <tbody id="items"></tbody></table></td></tr>
+            <tr><td style="text-align:center"><span id="pager"></span></td></tr></table></div>
+            <div id="empty" hidden><table class="DataTable">
+                                <tr>
+                                    <td style="font-size: x-large; text-align: center;">No data was found for this
+                                        search.</td>
+                                </tr>
+                            </table>
+                        </div>
+        </form>
+        <br />
+        <br />
+        <table id="PortugueseHints" class="DataTable" style="display:none;">
+            <tr>
+                <td><a href="#_">Clique
+                        here for hints in Inglish</a>
+                    <br />
+                    Dicas:
+                    <ul>
+                        <li>Entre com o código da válvula ou parte dele</li>
+                        <li>Não digite códigos como 6L6-G mas apenas 6L6. Na maioria dos casos, eu deletei o '-' do
+                            código da válvula. (Você vai achar 6L6G mas não 6L6-G)</li>
+                        <li>Use . no lugar de , (ex.: Digite RL2.4 e não RL2,4)</li>
+                        <li>A procura suporta 'expressões regulares'. Use _ para substituir um caracter desconhecido e %
+                            para vários</li>
+                        <li>Para obter os dados de uma válvula cujo código começa com um caracter em particular, coloque
+                            um espaço no início da busca. Examplo: para pegar dados de todas as válvulas que começam por
+                            6A, digite ' 6A'</li>
+                        <li>Para obter os dados de uma válvula com um código específico, coloque um espaço no início e
+                            outro no fim da busca. Examplo: digitando ' el84 ' irá ignorar válvulas como EL844 e EL84F
+                        </li>
+                        <li>Não importa se o código está em letras maiúsculas ou minúsculas. ECC83 ou ecc83 vão resultar
+                            nos mesmos dados</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>A busca irá listar todas as fichas técnicas para um código que você entrar, caso existam no
+                    web-site, incluindo equivalentes, páginas de vademecum e dados parciais.
+                    Caso você não encontre o que busca, tente <a href="http://www.duncanamps.com">Duncan Munro</a> ou <a
+                        href="http://www.nj7p.org/Tube.php">Bill Beech</a> ou ... <a
+                        href="http://www.google.com/">Google</a>.</td>
+            </tr>
+            <tr>
+                <td>Embora haja dados para válvulas russas disponíveis, a busca não reconhece o alfabeto cirílico. Para
+                    encontrar as válvulas russas, você deve substituir os
+                    caracteres cirílicos pelos equivalentes no alfabeto latino. A tabela abaixo mostra como fazer a
+                    transliteração dos códigos das válvulas.
+                </td>
+            </tr>
+            <tr>
+                <td>Quer ter uma cópia deste site para consulta offline? Baixe o
+                    <a data-download="torrent">torrent</a> ou clique no
+                    <a
+                        data-download="magnet">link
+                        magnético</a>.
+                </td>
+            </tr>
+        </table>
+
+        <table id="InglishHints" class="DataTable">
+            <tr>
+                <td><a href="#_">Clique
+                        aqui para dicas em português</a>
+                    <br />
+                    Hints:
+                    <ul>
+                        <li>Enter tube code or a part of it </li>
+                        <li>Do not type 6L6-G but just 6L6. In many cases I have deleted the '-' from the type number.
+                            (You can find 6L6G but not 6L6-G)</li>
+                        <li>Use . in stead of , (e.g.: Type RL2.4 Not RL2,4)</li>
+                        <li>The search supports 'regular expression'. Use _ to replace one unknow character or % for
+                            many</li>
+                        <li>To get data for a tube wich code starts with a particular character, put a space on the
+                            begining of your search. Example: to get all tubes that start with 6A, type ' 6A'</li>
+                        <li>To get data for a tube with a very specific code, put a space at the begining and end of the
+                            search. Example: entering ' el84 ' will ignore tubes as EL844 and EL84F </li>
+                        <li>It does not matter if you type upper or lower case. ECC83 or ecc83 will return the same data
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>The search will list datasheets for the type you entered if they are present on this web-site,
+                    including equivalents, vademecum pages and short data.
+                    In case of no results, you can try at <a href="http://www.duncanamps.com">Duncan Munro</a> or at <a
+                        href="http://www.nj7p.org/Tubes/SQL/Tube.php">Bill Beech</a> or ... <a
+                        href="http://www.google.com/">Google</a>.</td>
+            </tr>
+            <tr>
+                <td>Although there is Russian tubedata availabe, the search can not handle cyrillic characters. You can
+                    find Russian tube data by replacing the cyrillic charactes by latin characters. The table at the
+                    bottom of this page shows the translation used for the tube type numbers.</td>
+            </tr>
+
+            <tr>
+                <td>Do you need a copy of this web site for offline browsing? Get the
+                    <a data-download="torrent">torrent</a> or click on the
+                    <a
+                        data-download="magnet">magnet
+                        link</a>.
+                </td>
+            </tr>
+        </table>
+        <br />
+        <table class="DataTable" style="width: auto;">
+            <tr>
+                <th>Cyrillic</th>
+                <td>Ш
+                </td>
+                <td>А
+                </td>
+                <td>Б
+                </td>
+                <td>В
+                </td>
+                <td>Г
+                </td>
+                <td>Д
+                </td>
+                <td>Е
+                </td>
+                <td>Ж
+                </td>
+                <td>И
+                </td>
+                <td>К
+                </td>
+                <td>Л
+                </td>
+                <td>М
+                </td>
+                <td>Н
+                </td>
+                <td>О
+                </td>
+                <td>П
+                </td>
+                <td>Р
+                </td>
+                <td>С
+                </td>
+                <td>Т
+                </td>
+                <td>У
+                </td>
+                <td>Ф
+                </td>
+                <td>Х
+                </td>
+                <td>Ц
+                </td>
+                <td>Э
+                </td>
+            </tr>
+            <tr>
+                <th>Latin</th>
+                <td>SZ
+                </td>
+                <td>A
+                </td>
+                <td>B
+                </td>
+                <td>V
+                </td>
+                <td>G
+                </td>
+                <td>D
+                </td>
+                <td>E
+                </td>
+                <td>Z
+                </td>
+                <td>I
+                </td>
+                <td>K
+                </td>
+                <td>L
+                </td>
+                <td>M
+                </td>
+                <td>N
+                </td>
+                <td>O
+                </td>
+                <td>P
+                </td>
+                <td>R
+                </td>
+                <td>S
+                </td>
+                <td>T
+                </td>
+                <td>U
+                </td>
+                <td>F
+                </td>
+                <td>H
+                </td>
+                <td>C
+                </td>
+                <td>e
+                </td>
+            </tr>
+        </table>
+
+    
+<script src="search.js"></script>
+</body></html>
